@@ -1,13 +1,24 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>私人邀請</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#171436"><link rel="apple-touch-icon" href="./drive.png"><link rel="icon" href="./drive.png"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>私人邀請</title>
 <style>body{background:radial-gradient(ellipse at 50% 110%,#935774,#282445 48%,#0b1124 90%);margin:0;display:grid;place-items:center;color:#fff1cd;height:100dvh;text-align:center;font:17px Georgia,serif;letter-spacing:.12em}i{font-size:40px}p{font-size:14px;color:#fff9}</style>
-<main><i>☾</i><h2>私人邀請</h2><p id="msg">正在準備出發…</p></main>
+<main><i>☾</i><h2>私人邀請</h2><p id="msg">正在準備出發…</p><form hidden id="restore"><input type="password" placeholder="貼上完整私人連結" aria-label="完整私人連結" autocomplete="off" style="font-size:16px;padding:10px;border-radius:12px;border:0"><button style="padding:11px;border-radius:12px;border:0;background:#ffe7a4">開啟</button></form></main>
 <script>
 (async()=>{
 const h=location.hash.slice(1),m=document.getElementById('msg')
-if(!/^[a-f0-9]{64}$/.test(h)){m.textContent='請使用完整的私人邀請連結';return}
+if(!/^[a-f0-9]{64}$/.test(h)){
+ const form=document.getElementById('restore')
+ m.textContent='請貼上完整私人連結以開啟遊戲'
+ form.hidden=false
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const key=form.querySelector('input').value.trim().split('#').pop()
+ if(!/^[a-f0-9]{64}$/.test(key)){m.textContent='連結不完整，請再試一次';return}
+ history.replaceState(null,'','#'+key);location.reload()
+ }
+ return
+}
 try{
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
-const r=await fetch('./trip.bin?v=11')
+const r=await fetch('./trip.bin?v=12')
 if(!r.ok)throw Error()
 const buf=new Uint8Array(await r.arrayBuffer())
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},k,buf.subarray(12))
