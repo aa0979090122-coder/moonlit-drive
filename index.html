@@ -1,13 +1,13 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>載妳去兜風</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>私人邀請</title>
 <style>body{background:radial-gradient(ellipse at 50% 110%,#935774,#282445 48%,#0b1124 90%);margin:0;display:grid;place-items:center;color:#fff1cd;height:100dvh;text-align:center;font:17px Georgia,serif;letter-spacing:.12em}i{font-size:40px}p{font-size:14px;color:#fff9}</style>
-<main><i>☾</i><h2>載妳去兜風</h2><p id="msg">正在準備出發…</p></main>
+<main><i>☾</i><h2>私人邀請</h2><p id="msg">正在準備出發…</p></main>
 <script>
 (async()=>{
 const h=location.hash.slice(1),m=document.getElementById('msg')
 if(!/^[a-f0-9]{64}$/.test(h)){m.textContent='請使用完整的私人邀請連結';return}
 try{
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
-const r=await fetch('./trip.bin')
+const r=await fetch('./trip.bin?v=4')
 if(!r.ok)throw Error()
 const buf=new Uint8Array(await r.arrayBuffer())
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},k,buf.subarray(12))
