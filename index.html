@@ -7,7 +7,7 @@ const h=location.hash.slice(1),m=document.getElementById('msg')
 if(!/^[a-f0-9]{64}$/.test(h)){m.textContent='請使用完整的私人邀請連結';return}
 try{
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
-const r=await fetch('./trip.bin?v=5')
+const r=await fetch('./trip.bin?v=6')
 if(!r.ok)throw Error()
 const buf=new Uint8Array(await r.arrayBuffer())
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},k,buf.subarray(12))
