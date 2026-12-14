@@ -18,7 +18,7 @@ if(!/^[a-f0-9]{64}$/.test(h)){
 }
 try{
 const k=await crypto.subtle.importKey('raw',Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt'])
-const r=await fetch('./trip.bin?v=12')
+const r=await fetch('./trip.bin?v=13')
 if(!r.ok)throw Error()
 const buf=new Uint8Array(await r.arrayBuffer())
 const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},k,buf.subarray(12))
